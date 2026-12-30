@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <a href="https://chirpclip.pages.dev"><img src="https://raw.githubusercontent.com/ahadalireach/chirpclip/main/site/public/share.png" width="800" alt="Turn a voice agent call into a demo clip: a phone showing a call as a captioned clip, with the caller's name covered" /></a>
+  <a href="https://chirpclip.pages.dev"><img src="https://raw.githubusercontent.com/ahadalireach/chirpclip/main/site/public/share.png" width="100%" alt="Turn a voice agent call into a demo clip: a phone showing a call as a captioned clip, with the caller's name covered" /></a>
 </p>
 
 ---
