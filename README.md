@@ -20,12 +20,11 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/chirpclip"><img src="https://img.shields.io/npm/v/chirpclip?color=dd5a22" alt="npm version" /></a>
-  <a href="https://github.com/ahadalireach/chirpclip/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/ahadalireach/chirpclip/deploy.yml?branch=main&label=checks" alt="checks" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/npm/l/chirpclip?color=dd5a22" alt="MIT license" /></a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ahadalireach/chirpclip/main/docs/demo.gif" width="300" alt="A made-up call as a clip: Ava, the voice agent, and a caller on screen, captions lighting up word by word, and the caller's name covered by a bar" />
+  <a href="https://chirpclip.pages.dev"><img src="https://raw.githubusercontent.com/ahadalireach/chirpclip/main/site/public/share.png" width="800" alt="Turn a voice agent call into a demo clip: a phone showing a call as a captioned clip, with the caller's name covered" /></a>
 </p>
 
 ---
@@ -33,6 +32,10 @@
 A good call is the best proof a voice agent works, and a sound file is a poor way to show it. Nobody presses play on a bare recording, it does nothing on mute, and it is full of the caller's details. Chirpclip makes the version you can post.
 
 ## What it does
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ahadalireach/chirpclip/main/docs/demo.gif" width="300" alt="A made-up call as a clip: Ava, the voice agent, and a caller on screen, captions lighting up word by word, and the caller's name covered by a bar" />
+</p>
 
 - **Captions, word by word,** timed to the speech, with the word being said lit up.
 - **Private details bleeped.** Names, phone and card numbers, emails, street addresses, dates of birth and spelled-out words get a soft tone over the sound (or silence, if you prefer) and a bar over the caption. You check the result, and a click hides or shows any word.
