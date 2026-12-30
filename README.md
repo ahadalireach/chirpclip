@@ -1,10 +1,34 @@
-# Chirpclip
+<p align="center">
+  <img src="https://chirpling.vercel.app/api/svg?seed=ava&mood=wave&size=140" width="140" alt="Ava, the mascot from the sample call, waving" />
+</p>
 
-Turn a voice agent call into a demo clip: captions word by word, both speakers on screen, every name and number bleeped. It runs in the browser, so the recording never leaves your computer.
+<h1 align="center">chirpclip</h1>
 
-**Try it: [chirpclip.pages.dev](https://chirpclip.pages.dev)**. Press "Try the sample call" to see a made-up call become a clip.
+<p align="center">
+  Turn a voice agent call into a demo clip.<br />
+  Captions word by word, both speakers on screen, every name and number bleeped.<br />
+  It runs in the browser, so the recording never leaves your computer.
+</p>
 
-![A phone showing a voice agent call as a captioned clip, with the caller's name covered](site/public/share.png)
+<p align="center">
+  <a href="https://chirpclip.pages.dev"><b>Try it</b></a> ·
+  <a href="#what-it-does">What it does</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#use-it">Use it</a> ·
+  <a href="#what-gets-hidden">What gets hidden</a>
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/chirpclip"><img src="https://img.shields.io/npm/v/chirpclip?color=dd5a22" alt="npm version" /></a>
+  <a href="https://github.com/ahadalireach/chirpclip/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/ahadalireach/chirpclip/deploy.yml?branch=main&label=checks" alt="checks" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/npm/l/chirpclip?color=dd5a22" alt="MIT license" /></a>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ahadalireach/chirpclip/main/docs/demo.gif" width="300" alt="A made-up call as a clip: Ava, the voice agent, and a caller on screen, captions lighting up word by word, and the caller's name covered by a bar" />
+</p>
+
+---
 
 A good call is the best proof a voice agent works, and a sound file is a poor way to show it. Nobody presses play on a bare recording, it does nothing on mute, and it is full of the caller's details. Chirpclip makes the version you can post.
 
@@ -14,32 +38,34 @@ A good call is the best proof a voice agent works, and a sound file is a poor wa
 - **Private details bleeped.** Names, phone and card numbers, emails, street addresses, dates of birth and spelled-out words get a soft tone over the sound (or silence, if you prefer) and a bar over the caption. You check the result, and a click hides or shows any word.
 - **Both speakers on screen.** Two channels are read as agent and caller. On a one-channel recording the two voices are told apart by pitch.
 - **Five looks, three sizes.** Night, Paper, Stage, Dusk and Sand, each as 9:16, 1:1 and 16:9, with your name, colour and logo, and your own picture for the agent or the caller if you want one.
+- **A mascot for your agent.** A [Chirpling](https://chirpling.vercel.app) picked from its name, that talks with the voice and blinks. The same name always gives the same one.
 - **An MP4 that plays everywhere** (H.264 with AAC), written by the browser. No upload, no server, no account.
 
-## Two ways to use it
+## Use the tool
 
-### The tool
+Nothing to install: open [chirpclip.pages.dev](https://chirpclip.pages.dev).
 
-Open [chirpclip.pages.dev](https://chirpclip.pages.dev), drop a recording (MP3, WAV, M4A or OGG, up to 10 minutes), check the words, pick a look, make the video. It is free; a small "made with Chirpclip" mark sits on the clips, and Pro takes it off. To run it on your own machine:
+1. **Drop a recording** (MP3, WAV, M4A or OGG, up to 10 minutes), or press "Try the sample call".
+2. **Check the words.** Click any word to hide or show it.
+3. **Make the video.** Pick a look and a size, and save the MP4.
 
-```
-npm install
-npm run dev
-```
+It is free. A small "made with Chirpclip" mark sits on the clips, and Pro takes it off.
 
-Then open http://localhost:5173 and press "Try the sample call".
+The words are found by a Whisper speech model that runs in the page. It is downloaded once (41 to 249 MB, your choice) from Hugging Face, and the code that runs it comes from jsDelivr. Neither request carries your recording. The only other one is to Polar, the payment service, and only if you enter a Pro key.
 
-The words are found by a Whisper speech model that runs in the page. It is downloaded once (41 to 249 MB, your choice) from Hugging Face, and the code that runs it comes from jsDelivr. Those are the only two outside requests, and neither carries your recording.
+## Install
 
-### The package
+The core is also a package: plain TypeScript with no interface attached. If you already have the words with their times (most voice platforms return them with the call), you can make clips in your own app.
 
-The core is plain TypeScript with no interface attached. If you already have the words with their times (most voice platforms return them with the call), you can make clips in your own app.
-
-```
-npm install chirpclip
+```bash
+npm i chirpclip
 ```
 
-**In Node:** bleep a recording and get its caption lines. Nothing here needs a browser.
+## Use it
+
+### In Node
+
+Bleep a recording and get its caption lines. Nothing here needs a browser.
 
 ```js
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -58,7 +84,9 @@ console.log(clip.lines);                             // caption lines; hidden wo
 
 A complete version is in [examples/bleep-a-call.mjs](examples/bleep-a-call.mjs).
 
-**In the browser:** draw any moment on a canvas, or write the whole video.
+### In the browser
+
+Draw any moment on a canvas, or write the whole video.
 
 ```ts
 import { DEFAULT_BRAND, DEFAULT_SETTINGS, drawFrame, exportVideo, loadFonts, loadMascot, lookFor, makeClip, openRecording, templateById, withWords } from 'chirpclip';
@@ -97,7 +125,12 @@ Prices, times and percentages are left alone.
 
 **Read this before you rely on it.** The rules work on English and lean on the capital letters a speech model writes. They can miss things. The review step exists so that a person reads every clip before it is shared. Treat it as a careful first pass, not a guarantee.
 
-## How it is built
+## Develop
+
+```bash
+npm install
+npm run dev          # the tool, on http://localhost:5173
+```
 
 - `src/`: the core. Sound maths, words to caption lines, the privacy rules, the clip timeline, the five looks drawn on Canvas 2D, and the video writer. Tested in Node.
 - `site/`: the tool and the page around it. React, Tailwind, shadcn/ui components and Motion.
@@ -123,6 +156,8 @@ The site needs two headers to let the speech model use every processor core (`Cr
 
 The sample call is made up, spoken by computer voices.
 
-## Licence
+If Chirpclip saves you an evening of video editing, a star on [GitHub](https://github.com/ahadalireach/chirpclip) helps other people find it.
 
-MIT. Made by [Ahad Ali](https://ahadali.netlify.app).
+## License
+
+MIT © [Ahad Ali](https://ahadali.netlify.app)
