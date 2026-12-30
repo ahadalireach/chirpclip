@@ -17,6 +17,8 @@ import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { usePro } from '@/lib/pro';
+import { registerAgentTools } from '@/lib/agent-tools';
+import { LONGEST } from '@/lib/page-text';
 import { loadSample } from '@/lib/sample';
 import { decode } from '@/lib/sound';
 import { Player } from './Player';
@@ -25,9 +27,6 @@ import { Look, type Peek } from './screens/Look';
 import { Start } from './screens/Start';
 import { Words } from './screens/Words';
 import { Working, type Busy } from './screens/Working';
-
-/** The longest recording taken, in minutes. A demo clip is short, and listening takes about a third of the recording's length. */
-const LONGEST = 10;
 
 /** How many changes to the words can be taken back. */
 const UNDO_STEPS = 50;
@@ -296,6 +295,15 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  // Assistants that work inside the browser can open the sample too (WebMCP). Browsers without it skip this.
+  const openNow = useRef(open);
+  openNow.current = open;
+  useEffect(() => {
+    const gone = new AbortController();
+    registerAgentTools(() => openNow.current('sample'), gone.signal);
+    return () => gone.abort();
+  }, []);
+
   async function open(file: File | 'sample') {
     setProblem('');
     forget();
@@ -449,7 +457,7 @@ export function App() {
         ) : !project || !clip || home ? (
           <>
             <Start model={model} onModel={setModel} onOpen={open} longest={LONGEST} />
-            <About onOpen={open} longest={LONGEST} />
+            <About onOpen={open} />
           </>
         ) : (
           <main className="mx-auto grid w-full max-w-[1320px] items-start gap-x-8 gap-y-6 px-5 py-6 lg:grid-cols-[minmax(0,1fr)_440px]">

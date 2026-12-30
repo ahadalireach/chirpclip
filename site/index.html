@@ -4,13 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Chirpclip: turn a voice agent call into a demo clip</title>
-    <meta name="description" content="Drop in a voice agent call recording and get a short captioned video. Names and numbers are bleeped. The recording never leaves your computer." />
+    <meta name="description" content="Turn a voice agent call recording into a short captioned video. Names and numbers are bleeped. Free, and the recording never leaves your computer." />
     <meta name="theme-color" content="#f2f1ed" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+    <meta name="author" content="Ahad Ali" />
+    <link rel="alternate" type="text/markdown" href="/index.md" title="This page as Markdown" />
+    <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:site_name" content="Chirpclip" />
     <meta property="og:title" content="Turn a voice agent call into a demo clip" />
     <meta property="og:description" content="Captions word by word, both speakers on screen, every name and number bleeped. Made in your browser: the recording never leaves your computer." />
@@ -23,7 +28,11 @@
   </head>
   <body>
     <div id="app"></div>
-    <noscript>Chirpclip turns a voice agent call recording into a short captioned video, in your browser. It needs JavaScript to run.</noscript>
+    <!-- The page itself is written into the build (scripts/after-build.mjs). Without JavaScript its entrances never run, so show everything. -->
+    <noscript>
+      <style>[style*="opacity:0"]{opacity:1!important;filter:none!important;transform:none!important}</style>
+      Chirpclip turns a voice agent call recording into a short captioned video, in your browser. It needs JavaScript to run.
+    </noscript>
     <script type="module" src="./main.tsx"></script>
   </body>
 </html>

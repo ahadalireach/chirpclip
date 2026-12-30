@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The tone over hidden words is much quieter, lower in pitch, and fades in and out.
+- The site can be read by search engines and assistants without running its script: the page is written into the build, with a sitemap, structured data, a Markdown version and a skill file. Unknown addresses now answer 404.
 
 ## 0.1.0 (31 December 2026)
 

@@ -1,0 +1,18 @@
+{
+  "specVersion": "0.9",
+  "host": { "displayName": "Chirpclip" },
+  "entries": [
+    {
+      "identifier": "urn:air:chirpclip.pages.dev:clip:skill",
+      "displayName": "Turn a voice agent call into a demo clip",
+      "type": "text/markdown",
+      "url": "https://chirpclip.pages.dev/.well-known/agent-skills/chirpclip/SKILL.md",
+      "representativeQueries": [
+        "turn a voice agent call recording into a video",
+        "add word by word captions to a phone call recording",
+        "bleep names and phone numbers out of a call recording",
+        "make a demo clip of my voice agent for LinkedIn"
+      ]
+    }
+  ]
+}

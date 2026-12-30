@@ -8,14 +8,11 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Button } from '@/components/ui/button';
 import { EdgeLight } from '@/components/EdgeLight';
 import { SpotlightCard } from '@/components/ui/spotlight-card';
+import { HIDDEN, QUESTIONS, STEPS } from '@/lib/page-text';
 import { useShowcase } from '@/lib/showcase';
 import { cn } from '@/lib/utils';
 
-const STEPS: [LucideIcon, string, string][] = [
-  [FileAudio, 'Drop the recording', 'Best with the agent on one channel and the caller on the other. One channel works too: the two voices are told apart.'],
-  [TextSearch, 'Check the words', 'Names, numbers and emails are already found and bleeped. Click any word to hide or show it, and fix a line that was heard wrong.'],
-  [Clapperboard, 'Make the video', 'Pick a look and a size, add your name, colour and logo, and save an MP4 that plays everywhere.'],
-];
+const STEP_ICONS: LucideIcon[] = [FileAudio, TextSearch, Clapperboard];
 
 const COMPARE: [string, string, string][] = [
   ['On mute, in a feed', 'Nothing happens', 'The captions carry it, word by word'],
@@ -24,43 +21,21 @@ const COMPARE: [string, string, string][] = [
   ['Whose work it is', 'A file name', 'Your name, colour and logo on every frame'],
 ];
 
-const HIDDEN = [
-  ['Names', 'after "my name is", "speaking with", "is this" and the like'],
-  ['Long numbers', 'phone, card and account numbers, also spoken digit by digit'],
-  ['Short codes', 'a PIN, a zip code or "the last four", right after one is asked for'],
-  ['Emails', 'written, or spoken as "john dot smith at..."'],
-  ['Street addresses', 'house number, street and unit'],
-  ['Dates of birth', 'and the agent reading one back'],
-  ['Spelled-out words', '"B as in boy", "J, O, H, N"'],
-];
-
 const smallest = Math.min(...MODELS.map((m) => m.megabytes));
 const largest = Math.max(...MODELS.map((m) => m.megabytes));
 
 /** Everything under the first screen: how it goes, why a clip, what is hidden, where the recording goes. */
-export function About({ onOpen, longest }: { onOpen: (file: 'sample') => void; longest: number }) {
+export function About({ onOpen }: { onOpen: (file: 'sample') => void }) {
   const sample = useShowcase();
   const top = () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-
-  const QUESTIONS: [string, ReactNode][] = [
-    [
-      'Which recordings work?',
-      <>
-        Any call you can save as MP3, WAV, M4A or OGG, up to {longest} minutes. It is best when the agent is on one channel and the caller on the other, which many voice platforms can do. With one channel the speakers are worked out from the talk, and a click fixes a line that is wrong.
-      </>,
-    ],
-    ['How long does it take?', <>The first visit downloads the speech model. After that, listening takes about a third to a half of the recording&rsquo;s length on a laptop, and writing the video takes about as long as the clip.</>],
-    ['Can the clip be shorter than the call?', <>Yes. Pick the line it starts on and the line it ends on. Long pauses can be shortened too.</>],
-    ['What if a word is wrong?', <>Fix the text of any line, switch who said it, or take back the last change with Ctrl+Z. The clip follows as you go.</>],
-    ['Which languages?', <>English for now.</>],
-    ['Which browsers?', <>It is made for a computer and tested in Chrome and Edge. The video is an MP4 that plays everywhere.</>],
-  ];
 
   return (
     <div className="mx-auto w-full max-w-[1240px] px-5">
       <Section id="how" eyebrow="How it works" title="From a recording to a clip in three steps.">
         <ol className="grid gap-6 px-4 md:grid-cols-3 md:gap-8 md:px-0">
-          {STEPS.map(([Icon, title, text], i) => (
+          {STEPS.map(([title, text], i) => {
+            const Icon = STEP_ICONS[i];
+            return (
             <li key={title}>
               <SpotlightCard>
                 <div className="relative z-10 flex items-center justify-between">
@@ -75,7 +50,8 @@ export function About({ onOpen, longest }: { onOpen: (file: 'sample') => void; l
                 </div>
               </SpotlightCard>
             </li>
-          ))}
+            );
+          })}
         </ol>
       </Section>
 
