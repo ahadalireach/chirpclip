@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The tone over hidden words is much quieter.
+
 ## 0.1.0 (31 December 2026)
 
 The first version.

@@ -114,8 +114,8 @@ describe('building a clip', () => {
     const quiet = finishClip(mix, recording(), 'silence');
     const { start, end } = toned.bleeps[0];
     // The tone is there, and well under the voices.
-    expect(loud(toned, start + 0.1, end - 0.1)).toBeGreaterThan(0.03);
-    expect(loud(toned, start + 0.1, end - 0.1)).toBeLessThanOrEqual(0.05 + 1e-6);
+    expect(loud(toned, start + 0.1, end - 0.1)).toBeGreaterThan(SOFT * 0.6);
+    expect(loud(toned, start + 0.1, end - 0.1)).toBeLessThanOrEqual(SOFT + 1e-6);
     // With silence there is nothing at all, and the same stretch is covered.
     expect(loud(quiet, start, end)).toBe(0);
     expect(quiet.bleeps).toEqual(toned.bleeps);

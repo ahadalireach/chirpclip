@@ -121,7 +121,7 @@ try {
     // The tone must start where the picture hides the word: look for its first 20 ms.
     let onset = null;
     for (let t = span.start - 0.25; t < span.start + 0.25; t += 0.005) {
-      if (toneShare(sound, t, t + 0.02) > 0.8 && rms(sound, t, t + 0.02) > 0.02) {
+      if (toneShare(sound, t, t + 0.02) > 0.8 && rms(sound, t, t + 0.02) > 0.004) {
         onset = t;
         break;
       }

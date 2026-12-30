@@ -1,8 +1,8 @@
 import type { Pcm, Span } from '../types';
 import { mergeSpans } from './silence';
 
-/** The tone sits well under the voices (which are brought to about 0.1): it marks the spot without making anyone jump. */
-export const SOFT = 0.05;
+/** The tone is very quiet, far under the voices (which are brought to about 0.1): it only marks the spot. */
+export const SOFT = 0.012;
 
 export interface BleepOptions {
   /** Pitch of the tone in Hz. */
