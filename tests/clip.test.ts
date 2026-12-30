@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { inspectChannels } from '../src/audio/channels';
 import { durationOf, peakLevel } from '../src/audio/pcm';
 import { decodeWav } from '../src/audio/wav';
-import { SOFT } from '../src/audio/bleep';
+import { PITCH, SOFT } from '../src/audio/bleep';
 import { buildClip, finishClip, mixClip, type ClipSource } from '../src/clip/build';
 import { markPrivate } from '../src/privacy/detect';
 import { textOf } from '../src/transcript/lines';
@@ -90,11 +90,11 @@ describe('building a clip', () => {
     expect(clip.bleeps[0].start).toBeCloseTo(6.75, 3);
     expect(clip.bleeps[0].end).toBeCloseTo(8.14, 3);
     const audio = clip.audio.channels[0];
-    // Inside: exactly the soft 1 kHz tone, so nothing of the 330 Hz voice is left. (A moment where the tone is not at zero.)
+    // Inside: exactly the soft tone, so nothing of the 330 Hz voice is left. (A moment where the tone is not at zero.)
     const k = Math.round(7.5 * RATE) + 3;
     const from = Math.floor(6.75 * RATE);
-    expect(Math.abs(Math.sin((2 * Math.PI * 1000 * (k - from)) / RATE))).toBeGreaterThan(0.5);
-    expect(audio[k]).toBeCloseTo(Math.sin((2 * Math.PI * 1000 * (k - from)) / RATE) * SOFT, 5);
+    expect(Math.abs(Math.sin((2 * Math.PI * PITCH * (k - from)) / RATE))).toBeGreaterThan(0.5);
+    expect(audio[k]).toBeCloseTo(Math.sin((2 * Math.PI * PITCH * (k - from)) / RATE) * SOFT, 5);
     // Before it, the voice is untouched.
     const plain = buildClip({ ...recording(), words: recording().words.map((w) => ({ ...w, bleep: false })) }, { pauses: 'keep' });
     expect(plain.bleeps).toEqual([]);

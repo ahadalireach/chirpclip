@@ -2,15 +2,23 @@ import type { Pcm, Span } from '../types';
 import { mergeSpans } from './silence';
 
 /** The tone is very quiet, far under the voices (which are brought to about 0.1): it only marks the spot. */
-export const SOFT = 0.012;
+export const SOFT = 0.01;
+
+/** A low, round pitch. The usual 1000 Hz beep is sharp on the ear, most of all in headphones. */
+export const PITCH = 440;
+
+/** How long the tone takes to swell in and to die away, in seconds. */
+export const SWELL = 0.12;
 
 export interface BleepOptions {
   /** Pitch of the tone in Hz. */
   tone?: number;
   /** Loudness of the tone, 0 to 1. 0 leaves only silence where the word was. */
   level?: number;
-  /** Length of the fade around each bleep, in seconds. */
+  /** Length of the fade of the voices around each bleep, in seconds. */
   fade?: number;
+  /** Length of the tone's own fade in and out, in seconds. Short bleeps use less. */
+  swell?: number;
 }
 
 /**
@@ -19,7 +27,7 @@ export interface BleepOptions {
  * so a private word can't be heard under the tone or at its edges.
  */
 export function applyBleeps(pcm: Pcm, spans: Span[], options: BleepOptions = {}): Pcm {
-  const { tone = 1000, level = SOFT, fade = 0.012 } = options;
+  const { tone = PITCH, level = SOFT, fade = 0.012, swell = SWELL } = options;
   const rate = pcm.sampleRate;
   const length = pcm.channels.length ? pcm.channels[0].length : 0;
   const fadeSamples = Math.max(1, Math.round(fade * rate));
@@ -36,10 +44,12 @@ export function applyBleeps(pcm: Pcm, spans: Span[], options: BleepOptions = {})
         const after = to - 1 + k;
         if (after < length) out[after] *= Math.min(1, (k - 1) / fadeSamples);
       }
-      // The tone, with soft edges so it doesn't click.
+      // The tone swells in and dies away inside the span, so it never starts with a jolt.
       const count = to - from;
+      const rise = Math.max(1, Math.min(swell * rate, count * 0.4));
       for (let i = 0; i < count; i++) {
-        const edge = Math.min(1, (i + 1) / fadeSamples, (count - i) / fadeSamples);
+        const near = Math.min(1, (i + 1) / rise, (count - i) / rise);
+        const edge = 0.5 - 0.5 * Math.cos(Math.PI * near);
         out[from + i] = Math.sin((2 * Math.PI * tone * i) / rate) * level * edge;
       }
     }

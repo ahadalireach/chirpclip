@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- The tone over hidden words is much quieter.
+- The tone over hidden words is much quieter, lower in pitch, and fades in and out.
 
 ## 0.1.0 (31 December 2026)
 

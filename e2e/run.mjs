@@ -40,7 +40,7 @@ function rms(samples, from, to) {
   return Math.sqrt(sum / Math.max(1, b - a));
 }
 /** How much of the sound between two moments is a pure tone of `hz` (0 to 1). */
-function toneShare(samples, from, to, hz = 1000) {
+function toneShare(samples, from, to, hz = 440) {
   const a = Math.max(0, Math.round(from * RATE));
   const b = Math.min(samples.length, Math.round(to * RATE));
   let re = 0;
@@ -121,7 +121,7 @@ try {
     // The tone must start where the picture hides the word: look for its first 20 ms.
     let onset = null;
     for (let t = span.start - 0.25; t < span.start + 0.25; t += 0.005) {
-      if (toneShare(sound, t, t + 0.02) > 0.8 && rms(sound, t, t + 0.02) > 0.004) {
+      if (toneShare(sound, t, t + 0.02) > 0.8 && rms(sound, t, t + 0.02) > 0.0012) {
         onset = t;
         break;
       }
