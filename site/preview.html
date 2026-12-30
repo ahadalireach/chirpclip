@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Frame preview</title>
+    <style>
+      body { margin: 0; background: #0c0c0b; color: #eee; font: 14px system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; }
+      canvas { max-width: 96vw; max-height: 92vh; }
+      #note { position: fixed; left: 12px; bottom: 8px; opacity: 0.7; }
+    </style>
+  </head>
+  <body>
+    <canvas id="frame"></canvas>
+    <div id="note">loading</div>
+    <script type="module" src="./preview.ts"></script>
+  </body>
+</html>
