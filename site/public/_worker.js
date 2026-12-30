@@ -1,4 +1,4 @@
-// Runs on Cloudflare for the home page only (see _routes.json); every other file is served without it.
+// Runs on Cloudflare for the home page and Google's ownership file only (see _routes.json); every other file is served without it.
 // It gives the page as Markdown to those who ask for that (Accept: text/markdown) and points to the files for assistants.
 // If it could not run, _headers still gives the page the headers it needs.
 const LINKS = [
@@ -21,6 +21,10 @@ function wish(accept, type) {
 
 export default {
   async fetch(request, env) {
+    // The host redirects "name.html" to "name". Google wants its file at the exact address, so it is answered in place.
+    const { pathname } = new URL(request.url);
+    if (pathname.endsWith('.html')) return env.ASSETS.fetch(new Request(new URL(pathname.slice(0, -5), request.url), request));
+
     const accept = request.headers.get('Accept') ?? '';
     const reading = request.method === 'GET' || request.method === 'HEAD';
     const markdown = wish(accept, 'text/markdown');
